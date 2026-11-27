@@ -1,0 +1,2679 @@
+=====================================================================================================================================
+Bahasa Pemrograman C
+======================================================================================================================================
+Pengenalan Pemrograman
+======================================================================================================================================
+Apa Itu Pemrograman?
+● Pemrograman adalah proses memberikan instruksi kepada komputer untuk menyelesaikan suatu tugas.
+● Komputer hanya memahami bahasa mesin yang terdiri dari angka 0 dan 1 (biner).
+● Bahasa pemrograman digunakan sebagai cara manusia berkomunikasi dengan komputer.
+
+======================================================================================================================================
+Mengapa Belajar Bahasa C?
+● Bahasa C merupakan dasar dari banyak bahasa pemrograman modern, seperti C++, Java, dan Python.
+● Digunakan untuk mengembangkan sistem operasi seperti Windows, Linux, dan Unix.
+● Banyak digunakan dalam embedded system, seperti perangkat keras, robotik, dan mikrokontroler.
+● Memiliki kecepatan dan efisiensi yang baik karena dekat dengan bahasa mesin.
+● Mempelajari C dapat membantu memahami dasar pemrograman sehingga lebih mudah mempelajari bahasa lain.
+
+======================================================================================================================================
+Sejarah Perkembangan Bahasa C
+
+Awal Mula Programming
+● 1940-an: Bahasa Mesin (Binary/Hex), menggunakan angka biner dan sulit dipahami manusia.
+● 1950-an: Assembly Language, menggunakan kode singkat yang lebih mudah dipahami dibandingkan bahasa mesin.
+● Kemudian muncul kebutuhan bahasa pemrograman yang lebih fleksibel dan mudah digunakan.
+
+BCPL (1966)
+● BCPL (Basic Combined Programming Language) dibuat oleh Martin Richards pada tahun 1966 di University of Cambridge.
+● Dikembangkan untuk menulis compiler dan sistem pemrograman.
+● Menjadi salah satu dasar lahirnya bahasa B dan C.
+
+Bahasa B (1969)
+● Dikembangkan oleh Ken Thompson di Bell Labs.
+● Merupakan penyederhanaan dari BCPL.
+● Digunakan untuk sistem operasi UNIX awal.
+● Kekurangannya adalah tidak mendukung tipe data secara kuat.
+
+Bahasa C (1972)
+● Dikembangkan oleh Dennis Ritchie di Bell Labs.
+● Dibuat untuk mengembangkan sistem operasi UNIX agar lebih efisien dan mudah dipindahkan ke mesin lain.
+● Mendukung tipe data yang lebih beragam.
+● Memiliki struktur kontrol yang lebih lengkap.
+● Mendukung pointer untuk mengakses memori.
+
+======================================================================================================================================
+C Sebagai Induk Bahasa Modern
+● Bahasa C menjadi inspirasi bagi banyak bahasa pemrograman modern.
+● Beberapa bahasa yang terinspirasi dari C:
+  - C++: Mendukung pemrograman berorientasi objek.
+  - Java: Dapat dijalankan di berbagai platform.
+  - C#: Bahasa pemrograman yang dikembangkan Microsoft.
+  - PHP, JavaScript, Go, dan Rust: Memiliki banyak sintaks yang mirip dengan C.
+
+======================================================================================================================================
+Algoritma vs Pemrograman
+● Algoritma adalah langkah-langkah logis untuk menyelesaikan suatu masalah.
+● Pemrograman adalah proses menuliskan algoritma menggunakan bahasa pemrograman.
+● Contoh:
+  - Algoritma: Langkah-langkah membuat mi instan.
+  - Pemrograman: Menuliskan langkah-langkah tersebut menggunakan bahasa C.
+● Hubungannya:
+  - Algoritma = Isi atau logika penyelesaian masalah.
+  - Pemrograman = Cara menerapkan algoritma ke dalam komputer.
+● Tanpa algoritma, program tidak memiliki logika.
+● Tanpa pemrograman, algoritma hanya menjadi teori.
+
+======================================================================================================================================
+Tingkatan Bahasa Pemrograman
+
+Machine Language (Bahasa Mesin)
+● Bahasa paling dasar yang dipahami komputer.
+● Menggunakan angka biner 0 dan 1.
+● Sangat cepat dieksekusi.
+● Sulit dipahami manusia dan rawan terjadi kesalahan.
+
+Assembly Language (Low Level)
+● Menggunakan kode singkat yang disebut mnemonic.
+● Lebih mudah dibandingkan bahasa mesin.
+● Masih sangat dekat dengan perangkat keras.
+● Biasanya digunakan untuk pemrograman hardware, sistem operasi, dan embedded system.
+
+Middle Level Language
+● Bahasa C termasuk dalam kategori bahasa tingkat menengah.
+● Dapat digunakan untuk membuat aplikasi.
+● Dapat mengakses memori dan perangkat keras.
+● Digunakan untuk membuat sistem operasi, driver, game engine, dan compiler.
+
+High Level Language
+● Lebih mudah dipahami manusia.
+● Memiliki sintaks yang lebih sederhana.
+● Contohnya Python, Java, C#, dan JavaScript.
+
+Kesimpulan
+● Semakin tinggi tingkat bahasa pemrograman, semakin mudah dipahami manusia.
+● Namun, semakin jauh dari perangkat keras.
+
+======================================================================================================================================
+Proses Kerja Program C
+● Menulis kode: Programmer menulis kode menggunakan file berekstensi .c.
+● Compilation: Compiler menerjemahkan kode C menjadi bahasa mesin.
+● Linking: Linker menggabungkan program dengan library yang dibutuhkan.
+● Executable: Menghasilkan program yang dapat dijalankan, seperti .exe pada Windows atau .out pada sistem lain.
+
+======================================================================================================================================
+Persiapan Lingkungan Pemrograman C
+
+Compiler
+● Digunakan untuk menerjemahkan kode C menjadi bahasa mesin.
+● Contohnya GCC, MinGW, TCC, dan Clang.
+
+Code Editor atau IDE
+● Digunakan untuk menulis dan mengelola kode program.
+● Contohnya VS Code, Code::Blocks, Dev-C++, dan Xcode.
+
+Environment PATH
+● Digunakan agar sistem operasi dapat mengenali compiler ketika dijalankan melalui terminal.
+
+======================================================================================================================================
+Struktur Dasar Program C
+● Setiap program C memiliki struktur dasar yang perlu dipahami.
+
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+    printf("Hello, World!\n");
+
+    return 0;
+}
+
+Penjelasan:
+● #include <stdio.h>: Memanggil library standar input dan output.
+● int main(): Fungsi utama yang menjadi titik awal program dijalankan.
+● { }: Menandai awal dan akhir blok kode.
+● printf(): Digunakan untuk menampilkan teks atau nilai ke layar.
+● \n: Digunakan untuk membuat baris baru.
+● return 0;: Menandakan program selesai dijalankan dengan normal.
+● ;: Digunakan untuk mengakhiri sebuah perintah dalam C.
+
+======================================================================================================================================
+Input dan Output
+● Input adalah data yang dimasukkan pengguna ke dalam program.
+● Output adalah hasil yang ditampilkan program ke layar.
+● Dalam bahasa C, fungsi input dan output berasal dari library stdio.h (Standard Input Output).
+
+======================================================================================================================================
+Output Menggunakan printf()
+● printf() adalah fungsi yang digunakan untuk menampilkan teks atau nilai variabel ke layar.
+● Dapat digunakan untuk menampilkan tulisan maupun isi variabel.
+
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+    int umur = 20;
+
+    printf("Halo, Dunia!\n");
+    printf("Umur saya %d tahun", umur);
+
+    return 0;
+}
+
+Penjelasan:
+● int umur = 20;: Membuat variabel umur dengan tipe data integer dan nilai 20.
+● printf("Halo, Dunia!\n");: Menampilkan tulisan Halo, Dunia!
+● printf("Umur saya %d tahun", umur);: Menampilkan nilai variabel umur pada bagian %d.
+*difile 2.output.c
+
+======================================================================================================================================
+Input Menggunakan scanf()
+● scanf() adalah fungsi yang digunakan untuk menerima input dari pengguna melalui keyboard.
+● Data yang dimasukkan akan disimpan ke dalam variabel.
+
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+    int umur;
+
+    printf("Masukkan umur: ");
+    scanf("%d", &umur);
+
+    printf("Umur saya %d tahun\n", umur);
+
+    return 0;
+}
+
+
+Penjelasan:
+● int umur;: Membuat variabel untuk menyimpan umur.
+● printf("Masukkan umur: ");: Menampilkan pesan agar pengguna memasukkan umur.
+● scanf("%d", &umur);: Membaca input bilangan bulat dan menyimpannya ke variabel umur.
+● %d: Digunakan untuk membaca bilangan bulat.
+● &umur: Digunakan untuk mengambil alamat memori variabel umur.
+
+Contoh Input dan Output:
+
+text
+Masukkan umur: 20
+Umur saya 20 tahun
+
+======================================================================================================================================
+Mengambil Lebih dari Satu Input
+● Kita dapat menggunakan beberapa variabel untuk menerima lebih dari satu input.
+● Setiap input dapat dibaca menggunakan fungsi scanf().
+● Setiap input disimpan ke dalam variabel yang berbeda.
+
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+    int tinggi;
+    int berat_badan;
+
+    printf("Masukkan tinggi: ");
+    scanf("%d", &tinggi);
+
+    printf("Masukkan berat badan: ");
+    scanf("%d", &berat_badan);
+
+    printf("Tinggi: %d\n", tinggi);
+    printf("Berat badan: %d\n", berat_badan);
+
+    return 0;
+}
+
+*difile 3.output.c
+
+======================================================================================================================================
+Format Specifier
+● Format specifier adalah simbol khusus dalam bahasa C untuk menentukan tipe data ketika menggunakan printf() dan scanf().
+● Berfungsi sebagai placeholder atau tempat sementara yang akan digantikan dengan nilai variabel.
+
+Jenis Format Specifier
+● %d → Digunakan untuk bilangan bulat (int).
+● %f → Digunakan untuk bilangan pecahan (float).
+● %c → Digunakan untuk satu karakter (char).
+● %s → Digunakan untuk teks atau kumpulan karakter (string).
+
+======================================================================================================================================
+Format Specifier pada printf()
+● Digunakan untuk menentukan format nilai yang ingin ditampilkan ke layar.
+● Variabel ditulis secara langsung setelah teks format.
+
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+    int umur = 20;
+
+    printf("Umur saya %d tahun\n", umur);
+
+    return 0;
+}
+
+
+Penjelasan:
+● %d adalah tempat untuk menampilkan nilai integer.
+● umur adalah variabel yang nilainya akan dimasukkan ke tempat %d.
+
+======================================================================================================================================
+Format Specifier pada scanf()
+● Digunakan untuk menentukan jenis data yang akan diterima dari pengguna.
+● Membutuhkan alamat variabel menggunakan operator & untuk tipe data biasa seperti int dan float.
+
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+    int umur;
+
+    printf("Masukkan umur: ");
+    scanf("%d", &umur);
+
+    return 0;
+}
+
+
+Penjelasan:
+● %d digunakan untuk membaca input berupa bilangan bulat.
+● &umur digunakan agar input disimpan pada alamat memori variabel umur.
+
+======================================================================================================================================
+Perbedaan printf() dan scanf()
+
+printf()
+● Digunakan untuk menampilkan data ke layar.
+● Variabel ditulis secara langsung.
+
+Contoh:
+
+printf("%d", umur);
+
+scanf()
+
+● Digunakan untuk menerima input dari pengguna.
+● Menggunakan operator & untuk memberikan alamat variabel.
+
+Contoh:
+scanf("%d", &umur);
+
+======================================================================================================================================
+Hal yang Harus Diperhatikan
+● Gunakan format specifier yang sesuai dengan tipe data variabel.
+● Kesalahan menggunakan format specifier dapat menyebabkan hasil yang salah atau error.
+● printf() digunakan untuk menampilkan data.
+● scanf() digunakan untuk menerima data.
+● Operator & pada scanf() digunakan untuk memberikan alamat variabel agar input dapat disimpan dengan benar.
+
+=====================================================================================================================================
+Tipe Data dan Variabel
+======================================================================================================================================
+Apa Itu Variabel?
+● Variabel adalah tempat untuk menyimpan data di memori komputer dengan nama tertentu.
+● Setiap variabel memiliki nama dan tipe data.
+● Nilai variabel dapat diubah selama program berjalan (mutable).
+
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+    int umur = 20;
+
+    printf("Umur: %d\n", umur);
+
+    return 0;
+}
+
+Penjelasan:
+● int: Tipe data variabel.
+● umur: Nama variabel.
+● 20: Nilai yang disimpan ke dalam variabel.
+● printf(): Menampilkan nilai variabel ke layar.
+
+======================================================================================================================================
+Aturan Penamaan Variabel
+● Nama variabel harus diawali dengan huruf atau underscore (_).
+● Tidak boleh diawali dengan angka.
+● Tidak boleh menggunakan spasi.
+● Tidak boleh menggunakan keyword bahasa C, seperti int, return, dan float.
+● Penamaan variabel bersifat case-sensitive, artinya huruf besar dan kecil dianggap berbeda.
+
+Contoh:
+Penamaan yang benar:
+● umur
+● nilai_mahasiswa
+● _data123
+
+Penamaan yang salah:
+● 123angka
+● float
+● nilai mahasiswa
+
+======================================================================================================================================
+Cara Membuat Variabel
+
+● Untuk membuat variabel, kita harus menentukan tipe data dan nama variabel.
+● Variabel dapat langsung diberikan nilai saat dibuat.
+● Jika belum memiliki nilai, variabel dapat dibuat terlebih dahulu tanpa memberikan nilai.
+
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+    int umur = 20;
+    int tinggi;
+
+    tinggi = 170;
+
+    printf("Umur: %d\n", umur);
+    printf("Tinggi: %d\n", tinggi);
+
+    return 0;
+}
+
+Penjelasan:
+● int umur = 20;: Membuat variabel umur dengan nilai awal 20.
+● int tinggi;: Membuat variabel tinggi tanpa memberikan nilai awal.
+● tinggi = 170;: Memberikan nilai 170 ke dalam variabel tinggi.
+● printf(): Menampilkan nilai variabel ke layar.
+*difile 4.variable.c
+
+======================================================================================================================================
+Konstanta dan Literal
+Konstanta
+● Konstanta adalah nilai yang tidak dapat diubah setelah ditentukan.
+● Dalam bahasa C, konstanta dapat dibuat menggunakan keyword const.
+
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+    const float PI = 3.14;
+
+    printf("Nilai PI: %.2f\n", PI);
+
+    return 0;
+}
+
+Penjelasan:
+● const: Digunakan untuk membuat nilai tetap.
+● float: Tipe data konstanta.
+● PI: Nama konstanta.
+● 3.14: Nilai yang diberikan kepada konstanta.
+
+Literal
+● Literal adalah nilai yang langsung ditulis di dalam kode program.
+● Literal tidak harus disimpan terlebih dahulu ke dalam variabel.
+
+Contoh:
+
+int umur = 20;
+
+Penjelasan:
+● 20 merupakan literal karena nilainya langsung ditulis di dalam kode.
+● umur merupakan variabel yang digunakan untuk menyimpan nilai tersebut.
+*difile 5.variable_konstanta.c
+
+======================================================================================================================================
+Tipe Data
+======================================================================================================================================
+Apa Itu Tipe Data?
+● Tipe data adalah jenis nilai yang dapat disimpan oleh sebuah variabel.
+● Tipe data menentukan:
+  - Ukuran memori yang digunakan.
+  - Rentang nilai yang dapat disimpan.
+  - Jenis operasi yang dapat dilakukan.
+
+======================================================================================================================================
+Tipe Data Dasar dalam C
+
+Integer (int)
+● Digunakan untuk menyimpan bilangan bulat tanpa angka pecahan.
+● Ukuran umum: 4 byte (32-bit).
+● Range signed int: -2.147.483.648 sampai 2.147.483.647.
+
+Contoh:
+
+int umur = 20;
+int suhu = -10;
+
+Floating Point (float)
+● Digunakan untuk menyimpan bilangan pecahan atau desimal.
+● Ukuran umum: 4 byte.
+● Memiliki presisi sekitar 6 digit.
+
+Contoh:
+
+float tinggi = 170.5;
+float ipk = 3.85;
+
+Character (char)
+● Digunakan untuk menyimpan satu karakter, seperti huruf, angka, atau simbol.
+● Ukuran: 1 byte.
+● Range signed char: -128 sampai 127.
+● Range unsigned char: 0 sampai 255.
+
+Contoh:
+
+char huruf = 'A';
+char simbol = '#';
+
+Double (double)
+● Digunakan untuk menyimpan bilangan pecahan dengan presisi lebih tinggi dibandingkan float.
+● Ukuran umum: 8 byte.
+● Memiliki presisi sekitar 15 digit.
+
+Contoh:
+
+double pi = 3.141592653589793;
+
+Long Double (long double)
+● Digunakan untuk menyimpan bilangan pecahan dengan presisi lebih tinggi lagi.
+● Ukurannya bergantung pada compiler, biasanya 10–16 byte.
+
+Contoh:
+
+long double nilai = 3.141592653589793238L;
+
+======================================================================================================================================
+Mengapa Harus Menggunakan Tipe Data?
+
+● Menghemat penggunaan memori komputer.
+● Menentukan rentang nilai yang dapat disimpan.
+● Memastikan operasi yang dilakukan sesuai dengan jenis data.
+● Setiap tipe data memiliki kegunaan yang berbeda.
+
+Contoh:
+● char hanya digunakan untuk menyimpan satu karakter.
+● int digunakan untuk menyimpan bilangan bulat.
+● float digunakan untuk menyimpan bilangan pecahan.
+● double digunakan untuk menyimpan bilangan pecahan dengan presisi lebih tinggi.
+*difile 6.tipe_data.c
+
+======================================================================================================================================
+Modifier pada Tipe Data
+======================================================================================================================================
+Apa Itu Modifier?
+● Modifier adalah kata kunci tambahan yang digunakan untuk mengubah ukuran atau rentang nilai tipe data dasar.
+● Modifier dapat digunakan pada tipe data seperti int, char, dan double.
+● Dengan modifier, kita dapat menyesuaikan rentang nilai yang dapat disimpan oleh variabel.
+
+======================================================================================================================================
+Jenis-Jenis Modifier
+
+Signed
+● Digunakan untuk menyimpan bilangan negatif dan positif.
+● Biasanya menjadi nilai default jika modifier tidak ditulis.
+● Contohnya signed int.
+
+Contoh:
+
+signed int suhu = -10;
+
+Penjelasan:
+● signed: Memungkinkan variabel menyimpan bilangan negatif dan positif.
+● int: Tipe data bilangan bulat.
+● suhu: Nama variabel.
+● -10: Nilai yang disimpan.
+
+Unsigned
+● Digunakan untuk menyimpan bilangan nonnegatif (0 atau lebih).
+● Tidak dapat menyimpan bilangan negatif.
+● Karena tidak menyimpan bilangan negatif, rentang nilai positifnya menjadi lebih besar.
+● Contoh range unsigned int 4 byte: 0 sampai 4.294.967.295.
+
+Contoh:
+
+unsigned int jumlah = 3000000000;
+
+Penjelasan:
+● unsigned: Membuat variabel hanya menyimpan bilangan nonnegatif.
+● int: Tipe data bilangan bulat.
+● jumlah: Nama variabel.
+● 3000000000: Nilai yang disimpan.
+
+Short
+● Digunakan untuk mengurangi ukuran default int.
+● Ukuran umumnya 2 byte, tergantung sistem.
+● Range signed short: -32.768 sampai 32.767.
+● Range unsigned short: 0 sampai 65.535.
+
+Contoh:
+
+short int umur = 20;
+
+Penjelasan:
+● short: Digunakan untuk membuat tipe integer dengan ukuran lebih kecil.
+● int: Tipe data bilangan bulat.
+● umur: Nama variabel.
+● 20: Nilai yang disimpan.
+
+Long
+● Digunakan untuk memperbesar ukuran atau rentang nilai tipe integer.
+● Ukurannya dapat berbeda tergantung compiler dan sistem.
+● Biasanya digunakan untuk menyimpan bilangan yang lebih besar.
+
+Contoh:
+
+long int jumlah = 1000000000;
+
+Penjelasan:
+● long: Modifier untuk tipe data integer.
+● int: Tipe data bilangan bulat.
+● jumlah: Nama variabel.
+● 1000000000: Nilai yang disimpan.
+
+======================================================================================================================================
+Contoh Penggunaan Modifier
+
+#include <stdio.h>
+
+int main() {
+    signed int suhu = -10;
+    unsigned int jumlahMahasiswa = 50;
+    short int kecil = 32000;
+    long int besar = 1000000000;
+
+    printf("Suhu: %d\n", suhu);
+    printf("Jumlah Mahasiswa: %u\n", jumlahMahasiswa);
+    printf("Nilai short: %d\n", kecil);
+    printf("Nilai long: %ld\n", besar);
+
+    return 0;
+}
+
+Penjelasan:
+● signed int suhu: Menyimpan bilangan negatif dan positif.
+● unsigned int jumlahMahasiswa: Menyimpan bilangan nonnegatif.
+● short int kecil: Menggunakan tipe integer dengan ukuran lebih kecil.
+● long int besar: Menggunakan tipe integer dengan ukuran atau rentang yang lebih besar.
+● %d: Digunakan untuk menampilkan signed integer.
+● %u: Digunakan untuk menampilkan unsigned integer.
+● %ld: Digunakan untuk menampilkan long integer.
+
+======================================================================================================================================
+Signed dan Unsigned Char
+● char juga dapat menggunakan modifier signed dan unsigned.
+● signed char dapat menyimpan bilangan negatif dan positif.
+● unsigned char hanya dapat menyimpan bilangan nonnegatif.
+
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+    signed char a = -100;
+    unsigned char b = 200;
+
+    printf("Signed char: %d\n", a);
+    printf("Unsigned char: %u\n", b);
+
+    return 0;
+}
+
+Penjelasan:
+● signed char a = -100;: Membuat variabel yang dapat menyimpan nilai negatif.
+● unsigned char b = 200;: Membuat variabel yang hanya menyimpan nilai nonnegatif.
+● %d: Menampilkan nilai signed char.
+● %u: Menampilkan nilai unsigned char.
+
+======================================================================================================================================
+Long Double
+● long double digunakan untuk menyimpan bilangan pecahan dengan presisi lebih tinggi.
+● Memiliki ukuran yang bergantung pada compiler.
+● Menggunakan akhiran L pada literal untuk menunjukkan nilai long double.
+● Format specifier yang digunakan pada printf() adalah %Lf.
+
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+    long double nilai = 3.141592653589793238L;
+
+    printf("Nilai long double: %.15Lf\n", nilai);
+
+    return 0;
+}
+
+Penjelasan:
+● long double: Tipe data untuk menyimpan bilangan pecahan dengan presisi tinggi.
+● nilai: Nama variabel.
+● L: Menandakan literal bertipe long double.
+● %.15Lf: Menampilkan nilai long double dengan 15 angka di belakang koma.
+
+======================================================================================================================================
+Deklarasi Banyak Variabel Sekaligus
+● Dalam bahasa C, kita dapat membuat beberapa variabel dengan tipe data yang sama dalam satu baris.
+● Setiap nama variabel dipisahkan menggunakan tanda koma.
+● Setiap variabel dapat memiliki nilai yang berbeda.
+*difile 7.deklarasi_banyak_variabel.c
+
+======================================================================================================================================
+Ukuran Memori
+======================================================================================================================================
+Fungsi sizeof()
+● sizeof() adalah operator yang digunakan untuk mengetahui ukuran tipe data atau variabel dalam satuan byte.
+● Setiap tipe data dapat memiliki ukuran memori yang berbeda.
+● Ukuran tipe data dapat diperiksa menggunakan sizeof().
+*difile 8.size_of.c
+
+======================================================================================================================================
+Kesalahan Umum Variabel
+● Deklarasi variabel tanpa tipe data.
+Contoh salah:
+x = 10;
+
+Contoh benar:
+int x = 10;
+
+● Menggunakan spasi pada nama variabel.
+Contoh salah:
+int nilai mahasiswa = 90;
+
+Contoh benar:
+int nilai_mahasiswa = 90;
+
+● Menggunakan keyword sebagai nama variabel.
+Contoh salah:
+int float = 5;
+
+Contoh benar:
+int nilai_float = 5;
+
+======================================================================================================================================
+Type Casting
+======================================================================================================================================
+Apa Itu Type Casting?
+● Type casting adalah proses mengubah tipe data menjadi tipe data lainnya.
+● Type casting digunakan ketika kita ingin melakukan operasi dengan tipe data yang berbeda.
+● Dengan type casting, kita dapat menentukan tipe data yang digunakan dalam suatu perhitungan.
+*difile 9.type_casting.c
+
+======================================================================================================================================
+Perbedaan Perhitungan Tanpa dan Dengan Type Casting
+Tanpa Type Casting
+● Jika dua bilangan bertipe int dibagi, hasil pembagian akan berupa bilangan bulat.
+● Angka di belakang koma akan dihilangkan.
+
+Dengan Type Casting
+● Type casting digunakan untuk mengubah salah satu nilai menjadi float sebelum pembagian dilakukan.
+● Hasil pembagian dapat memiliki angka di belakang koma.
+*difile 9.type_casting.c
+
+======================================================================================================================================
+CONTROL FLOW (ALUR KONTROL)
+=====================================================================================================================================
+Pengertian Control Flow
+● Control Flow adalah alur atau urutan bagaimana program menjalankan setiap instruksi.
+● Dengan Control Flow, kita bisa mengatur instruksi mana yang dijalankan, kapan instruksi dijalankan, dan berapa kali instruksi dijalankan.
+● Dalam bahasa C, Control Flow dibagi menjadi beberapa bagian, yaitu:
+- Sequential (Urutan)
+- Selection (Percabangan)
+- Iteration (Perulangan)
+- Jump Statement (Pernyataan Lompat)
+
+=====================================================================================================================================
+1. SEQUENTIAL (URUTAN)
+Pengertian Sequential
+● Sequential adalah alur program yang menjalankan perintah secara berurutan dari atas ke bawah.
+● Setiap instruksi dijalankan satu per satu sesuai urutan penulisannya.
+● Ini merupakan alur dasar dalam sebuah program.
+*difile 10.sequential.c
+
+=====================================================================================================================================
+2. SELECTION (PERCABANGAN)
+Pengertian Selection
+● Selection adalah alur program yang digunakan untuk menentukan perintah berdasarkan kondisi tertentu.
+● Program akan memeriksa kondisi terlebih dahulu.
+● Jika kondisi benar (true), perintah akan dijalankan. Jika salah (false), program akan memilih jalur lainnya.
+
+=====================================================================================================================================
+Jenis-Jenis Selection
+A. IF
+● IF digunakan untuk menjalankan perintah jika suatu kondisi bernilai benar.
+● Jika kondisi bernilai salah, perintah di dalam IF akan dilewati.
+*difile 11.if.c
+
+B. IF ELSE
+● IF ELSE digunakan ketika terdapat dua kemungkinan kondisi.
+● Jika kondisi IF benar, perintah IF dijalankan.
+● Jika kondisi IF salah, perintah ELSE dijalankan.
+*difile 12.if_else.c
+
+C. IF ELSE IF
+● IF ELSE IF digunakan ketika terdapat lebih dari dua kondisi.
+● Program akan memeriksa kondisi dari atas ke bawah.
+● Kondisi pertama yang benar akan dijalankan.
+*difile 13.if_else_if.c
+
+D. SWITCH CASE
+● SWITCH digunakan untuk memilih satu perintah dari beberapa pilihan berdasarkan nilai sebuah variabel.
+● CASE digunakan untuk menentukan pilihan.
+● BREAK digunakan untuk menghentikan proses SWITCH.
+● DEFAULT dijalankan jika tidak ada CASE yang sesuai.
+*difile 14.switch_case.c
+
+=====================================================================================================================================
+3. ITERATION (PERULANGAN)
+Pengertian Iteration
+● Iteration adalah alur program yang digunakan untuk menjalankan perintah secara berulang selama kondisi tertentu terpenuhi.
+● Perulangan membantu kita menjalankan kode tanpa harus menulis instruksi yang sama berkali-kali.
+
+=====================================================================================================================================
+Jenis-Jenis Perulangan
+A. FOR
+● FOR digunakan ketika jumlah perulangan sudah diketahui atau ditentukan.
+● FOR memiliki tiga bagian:
+    - Inisialisasi: Menentukan nilai awal.
+    - Kondisi: Menentukan kapan perulangan berhenti.
+    - Increment/Decrement: Menambah atau mengurangi nilai variabel.
+
+for (inisialisasi; kondisi; increment/decrement) {
+    perintah;
+}
+*difile 15.for.c
+
+B. WHILE
+● WHILE digunakan untuk melakukan perulangan selama kondisi bernilai benar.
+● Kondisi diperiksa terlebih dahulu sebelum perintah dijalankan.
+● Jika kondisi sejak awal salah, perulangan tidak akan dijalankan.
+*difile 16.while_loop.c
+
+C. DO WHILE
+● DO WHILE digunakan untuk melakukan perulangan selama kondisi bernilai benar.
+● Berbeda dengan WHILE, perintah DO WHILE dijalankan terlebih dahulu sebelum kondisi diperiksa.
+● Oleh karena itu, perintah di dalam DO WHILE pasti dijalankan minimal satu kali.
+*difile 17.do_while.c
+
+=====================================================================================================================================
+4. JUMP STATEMENT (PERNYATAAN LOMPAT)
+Pengertian Jump Statement
+● Jump Statement adalah perintah yang digunakan untuk mengubah alur normal program.
+● Dalam bahasa C, terdapat beberapa Jump Statement yang sering digunakan.
+
+A. BREAK
+● BREAK digunakan untuk menghentikan perulangan atau SWITCH secara langsung.
+● Program akan melanjutkan eksekusi ke perintah setelah perulangan atau SWITCH.
+*difile 18.break.c
+
+B. CONTINUE
+● CONTINUE digunakan untuk melewati satu putaran perulangan saat kondisi tertentu terpenuhi.
+● Setelah itu, program melanjutkan ke putaran berikutnya.
+*difile 19.continue.c
+
+C. GOTO
+● GOTO digunakan untuk melompat langsung ke bagian kode yang memiliki LABEL tertentu.
+● Penggunaan GOTO sebaiknya dibatasi karena bisa membuat alur program sulit dibaca.
+*difile 20.goto.c
+
+D. RETURN
+● RETURN digunakan untuk mengakhiri sebuah fungsi.
+● Pada fungsi main(), return 0 menandakan bahwa program selesai dengan normal.
+● RETURN juga bisa digunakan untuk mengembalikan nilai dari sebuah fungsi.
+*difile 21.return.c
+
+=====================================================================================================================================
+ARRAY DALAM BAHASA C
+=====================================================================================================================================
+PENGERTIAN ARRAY
+● Array adalah kumpulan variabel yang memiliki tipe data sama dan disimpan menggunakan satu nama variabel.
+● Dengan array, kita bisa menyimpan banyak data tanpa harus membuat variabel satu per satu.
+● Setiap data di dalam array memiliki nomor indeks untuk memudahkan kita mengambil dan mengubah data.
+● Indeks array selalu dimulai dari angka 0.
+Contoh:
+
+int angka[5] = {10, 20, 30, 40, 50};
+
+Penjelasan:
+- angka adalah nama array.
+- int adalah tipe data yang digunakan.
+- [5] menunjukkan jumlah elemen array.
+- {10, 20, 30, 40, 50} adalah isi dari array.
+
+Posisi indeks array:
+Indeks  :  0    1    2    3    4
+Data    :  10   20   30   40   50
+
+● Jika ingin mengambil angka 30, kita menggunakan indeks ke-2, yaitu angka[2].
+● Indeks dimulai dari 0, bukan 1.
+
+=====================================================================================================================================
+FORMAT DASAR ARRAY
+Format penulisan array dalam bahasa C:
+
+    tipe_data nama_array[jumlah_elemen];
+
+Contoh:
+int angka[5];       // Array dengan 5 elemen bertipe integer
+float nilai[10];    // Array dengan 10 elemen bertipe float
+char huruf[5];      // Array dengan 5 elemen bertipe karakter
+
+Penjelasan:
+- int, float, char adalah tipe data array.
+- angka, nilai, huruf adalah nama array.
+- Angka di dalam [] menunjukkan jumlah elemen yang dapat ditampung.
+
+Contoh lainnya:
+float bilangan[100]; // Membuat array dengan 100 elemen bertipe float
+
+=====================================================================================================================================
+CARA MEMBUAT ARRAY
+● Cara membuat array hampir sama dengan membuat variabel biasa.
+● Perbedaannya, array harus menentukan jumlah elemen yang ingin disediakan.
+*difile 22.array.c
+
+=====================================================================================================================================
+CARA MENGISI ARRAY
+● Array dapat diisi langsung ketika dibuat.
+● Kita juga bisa mengisi setiap elemen menggunakan indeksnya.
+*difile 23.mengisi_array.c
+
+=====================================================================================================================================
+CARA MENGAMBIL DATA DARI ARRAY
+● Untuk mengambil data dari array, kita menggunakan nama array dan nomor indeksnya.
+● Format penulisannya:
+● grades[2] berarti mengambil data pada indeks ke-2.
+● Karena indeks dimulai dari 0, data yang diambil adalah C.
+*difile 24.mengakses_array.c
+
+=====================================================================================================================================
+MENGUBAH DATA PADA ARRAY
+● Data yang sudah disimpan dalam array dapat diubah menggunakan indeks.
+● Caranya cukup menggunakan nama array, indeks, dan memberikan nilai baru.
+● Data pada indeks ke-2 yang awalnya c sekarang berubah menjadi z.
+*difile 25.mengubah_array.c
+
+=====================================================================================================================================
+MENAMPILKAN ARRAY MENGGUNAKAN PERULANGAN
+● Kita bisa menggunakan perulangan untuk menampilkan seluruh isi array.
+● Dengan perulangan, kita tidak perlu menulis printf() berkali-kali.
+● Perulangan FOR sering digunakan untuk mengakses setiap elemen array.
+*difile 26.menampilkan_array.c
+
+=====================================================================================================================================
+MENGAMBIL PANJANG ARRAY MENGGUNAKAN SIZEOF()
+Pengertian sizeof()
+● sizeof() adalah operator dalam bahasa C yang digunakan untuk mengetahui ukuran suatu variabel atau array dalam satuan byte.
+● sizeof() dapat digunakan untuk menghitung jumlah elemen array.
+● Bahasa C tidak memiliki fungsi khusus untuk mengambil jumlah elemen array secara langsung.
+
+Format:
+
+sizeof(nama_array) / sizeof(*nama_array);
+
+*difile 27.panjang_array.c
+
+=====================================================================================================================================
+ARRAY MULTIDIMENSI
+Pengertian Array Multidimensi
+● Array multidimensi adalah array yang memiliki lebih dari satu indeks untuk mengakses elemennya.
+● Array multidimensi dapat digunakan untuk menyimpan data yang memiliki bentuk tabel, matriks, kubus, dan sebagainya.
+
+Jenis-Jenis Array
+● Array 1 Dimensi (1D)
+    - Menyimpan data dalam bentuk daftar atau deretan.
+    - Contohnya daftar nilai mahasiswa.
+● Array 2 Dimensi (2D) seperti table
+    - Menyimpan data dalam bentuk baris dan kolom.
+    - Contohnya tabel nilai mahasiswa.
+● Array 3 Dimensi (3D) seperti beberapa matrix
+    - Menyimpan data dalam bentuk blok, baris, dan kolom.
+    - Contohnya kumpulan beberapa matriks.
+● Array n Dimensi 
+    - Array yang memiliki lebih dari tiga dimensi.
+    - Biasanya lebih sulit dipahami dan jarang digunakan.
+
+=====================================================================================================================================
+ARRAY 2 DIMENSI
+Pengertian Array 2 Dimensi
+● Array 2 dimensi adalah array yang memiliki dua indeks, yaitu baris dan kolom.
+● Array ini biasanya digunakan untuk menyimpan data berbentuk tabel atau matriks.
+
+Format Dasar:
+tipe_data nama_array[baris][kolom];
+
+Contoh:
+int matriks[2][3]; // Membuat array dengan 2 baris dan 3 kolom
+
+Cara Mengisi Array 2 Dimensi
+● Data dapat langsung dimasukkan ketika array dibuat.
+● Setiap baris ditulis menggunakan tanda kurung kurawal {}.
+
+Cara Mengakses Array 2 Dimensi
+
+● Untuk mengambil data array 2 dimensi, kita menggunakan dua indeks.
+● Indeks pertama menunjukkan baris.
+● Indeks kedua menunjukkan kolom.
+
+Format:
+
+nama_array[baris][kolom];
+
+*difile 28.array_2_dimensi.c
+
+=====================================================================================================================================
+ARRAY 3 DIMENSI
+Pengertian Array 3 Dimensi
+● Array 3 dimensi adalah array yang memiliki tiga indeks untuk mengakses datanya.
+● Array ini dapat dibayangkan seperti kumpulan beberapa matriks yang disusun menjadi beberapa blok.
+
+Format Dasar:
+
+tipe_data nama_array[blok][baris][kolom];
+
+=====================================================================================================================================
+Cara Mengakses Array 3 Dimensi
+● Untuk mengambil data array 3 dimensi, kita menggunakan tiga indeks.
+● Indeks pertama menunjukkan blok.
+● Indeks kedua menunjukkan baris.
+● Indeks ketiga menunjukkan kolom.
+
+Format:
+nama_array[blok][baris][kolom];
+
+*difile 29.array_3_dimensi.c
+
+=====================================================================================================================================
+PENYIMPANAN ARRAY DALAM MEMORI
+● Data array disimpan secara berurutan di dalam memori.
+● Array multidimensi juga disimpan secara berurutan di memori.
+● Contohnya, int matriks[2][3] memiliki 6 elemen yang disimpan berurutan.
+● Meskipun disimpan secara berurutan, data tetap dapat diakses menggunakan indeks baris dan kolom.
+
+=====================================================================================================================================
+KELEBIHAN DAN KEKURANGAN ARRAY MULTIDIMENSI
+Kelebihan:
+● Cocok untuk menyimpan data yang terstruktur seperti tabel dan matriks.
+● Memudahkan pengelolaan data berdasarkan indeks.
+● Dapat digunakan untuk menyimpan data gambar dan grafik.
+
+Kekurangan:
+● Membutuhkan memori sesuai jumlah elemen yang disediakan.
+● Jika dimensinya terlalu banyak, array menjadi lebih sulit dipahami dan digunakan.
+
+=====================================================================================================================================
+RANGKUMAN ARRAY
+● Array adalah kumpulan variabel dengan tipe data yang sama dalam satu nama.
+● Indeks array selalu dimulai dari angka 0.
+● Format dasar array:
+    - tipe_data nama_array[jumlah_elemen];
+● Cara mengakses array:
+    - nama_array[indeks];
+● Data array dapat diubah menggunakan indeks.
+● Array dapat diproses menggunakan perulangan FOR.
+● sizeof() digunakan untuk mengetahui ukuran memori dan menghitung jumlah elemen array.
+● Jenis-jenis array:
+    - Array 1 Dimensi (1D).
+    - Array 2 Dimensi (2D).
+    - Array 3 Dimensi (3D).
+    - Array Multidimensi (nD).
+
+=====================================================================================================================================
+POINTER DAN STRING DALAM BAHASA C
+=====================================================================================================================================
+PENGERTIAN POINTER
+● Pointer adalah variabel khusus yang digunakan untuk menyimpan alamat memori dari variabel lain.
+● Berbeda dengan variabel biasa yang menyimpan nilai, pointer menyimpan alamat tempat nilai tersebut berada.
+● Dengan pointer, kita bisa mengakses dan mengubah nilai suatu variabel melalui alamat memorinya.
+*difile 30.pointer.c
+
+=====================================================================================================================================
+SIMBOL PENTING DALAM POINTER
+● Dalam pointer, terdapat dua simbol penting yang harus dipahami.
+
+A. AMPERSAND (&)
+● Simbol & digunakan untuk mengambil alamat memori dari sebuah variabel.
+Contoh:
+int angka = 10;
+int *p = &angka; // Mengambil alamat memori variabel angka
+
+B. ASTERISK (*)
+● Simbol * digunakan untuk membuat variabel pointer atau mengambil nilai dari alamat yang ditunjuk pointer.
+● Ketika digunakan pada pointer, simbol * disebut dereference operator.
+Contoh:
+int angka = 10;
+int *p = &angka; // Menyimpan alamat angka
+
+printf("%d", *p); // Mengambil nilai dari alamat yang ditunjuk pointer
+
+Output:
+10
+
+Perbedaan:
+● &angka = Mengambil alamat memori variabel angka.
+● p = Menyimpan alamat memori variabel angka.
+● *p = Mengambil nilai dari alamat yang ditunjuk pointer.
+
+=====================================================================================================================================
+STRING
+=====================================================================================================================================
+Pengertian String
+● String adalah kumpulan karakter yang digunakan untuk menyimpan teks.
+● Dalam bahasa C, string disimpan menggunakan array bertipe char.
+● String diakhiri dengan karakter khusus '\0' yang disebut null terminator.
+
+Contoh:
+char teks[] = "shadira";
+
+Isi array:
+
+Indeks :  0    1    2    3    4    5    6   7
+Data   :  s    h    a    d    i    r    a   \0
+
+● Karakter '\0' menandakan akhir dari sebuah string.
+
+=====================================================================================================================================
+Pointer pada String
+● Pointer dapat digunakan untuk menunjuk karakter pertama dari sebuah string.
+● Pointer bertipe char digunakan untuk mengakses karakter dalam string.
+*difile 31.pointer_2.c
+
+=====================================================================================================================================
+MENGGESER POINTER PADA STRING
+● Pointer tidak hanya bisa digunakan untuk membaca karakter, tetapi juga bisa digeser ke karakter berikutnya.
+● Untuk menggeser pointer, kita bisa menggunakan operator increment (++) dan decrement (--).
+
+A. POST-INCREMENT (p++)
+● p++ digunakan untuk menggunakan posisi pointer saat ini terlebih dahulu, kemudian pointer berpindah ke posisi berikutnya.
+● Artinya, karakter dibaca terlebih dahulu, setelah itu pointer maju satu posisi.
+*difile 32.pointer_3.c
+
+B. PRE-INCREMENT (++p)
+● ++p digunakan untuk menggeser pointer terlebih dahulu sebelum nilainya digunakan.
+● Artinya, pointer maju satu posisi, kemudian karakter pada posisi baru dibaca.
+*difile 33.pointer_4.c
+
+C. POST-DECREMENT (p--)
+● p-- digunakan untuk membaca posisi pointer saat ini terlebih dahulu, kemudian pointer mundur satu posisi.
+*difile 34.pointer_5.c
+
+
+D. PRE-DECREMENT (--p)
+● --p digunakan untuk menggeser pointer mundur terlebih dahulu sebelum karakter dibaca.
+*difile 35.pointer_6.c
+
+=====================================================================================================================================
+PERBEDAAN PRE-INCREMENT DAN POST-INCREMENT
+● PRE berarti perubahan dilakukan terlebih dahulu sebelum nilai digunakan.
+● POST berarti nilai digunakan terlebih dahulu sebelum dilakukan perubahan.
+
+A. p++
+● POST-INCREMENT.
+● Pointer digunakan terlebih dahulu, kemudian maju.
+
+B. ++p
+● PRE-INCREMENT.
+● Pointer maju terlebih dahulu, kemudian digunakan.
+
+C. p--
+● POST-DECREMENT.
+● Pointer digunakan terlebih dahulu, kemudian mundur.
+
+D. --p
+● PRE-DECREMENT.
+● Pointer mundur terlebih dahulu, kemudian digunakan.
+
+Rangkuman:
+● PRE = Ubah dulu, baru digunakan.
+● POST = Digunakan dulu, baru berubah.
+
+=====================================================================================================================================
+PERBEDAAN *p++ DAN *++p
+● Kedua penulisan ini terlihat mirip, tetapi memiliki urutan kerja yang berbeda.
+
+A. *p++
+● Membaca karakter yang sedang ditunjuk pointer terlebih dahulu.
+● Setelah itu, pointer berpindah ke karakter berikutnya.
+
+=====================================================================================================================================
+MENGUBAH NILAI KARAKTER MENGGUNAKAN POINTER
+● Pointer tidak hanya bisa digunakan untuk membaca karakter, tetapi juga bisa digunakan untuk mengubah isi karakter.
+● Untuk mengubah karakter yang ditunjuk pointer, kita bisa menggunakan operator dereference (*).
+
+A. (*p)++
+● Digunakan untuk menambah nilai karakter yang sedang ditunjuk pointer.
+● Pada operasi ini, nilai karakter berubah, tetapi posisi pointer tetap.
+*difile 36.pointer_7.c
+
+B. ++(*p)
+● Digunakan untuk menambah nilai karakter yang sedang ditunjuk pointer terlebih dahulu sebelum digunakan.
+● Posisi pointer tetap, yang berubah adalah nilai karakternya.
+*difile 37.pointer_8.c
+
+=====================================================================================================================================
+MEMBACA STRING MENGGUNAKAN POINTER DAN WHILE
+● Pointer dapat digunakan bersama perulangan WHILE untuk membaca seluruh karakter dalam string.
+● Perulangan akan terus berjalan selama karakter yang ditunjuk pointer bukan '\0'.
+● Setiap perulangan, pointer akan berpindah ke karakter berikutnya.
+*difile 38.pointer_9.c
+
+=====================================================================================================================================
+MENGUBAH STRING MENGGUNAKAN POINTER
+● Pointer dapat digunakan untuk mengubah isi array karakter.
+● Caranya dengan memberikan nilai baru pada karakter yang sedang ditunjuk pointer.
+*difile 39.pointer_10.c
+
+=====================================================================================================================================
+MEMAHAMI KODE POINTER DAN STRING
+Contoh kode:
+*difile 40.pointer_11.c
+
+=====================================================================================================================================
+RANGKUMAN POINTER DAN STRING
+● Pointer adalah variabel yang menyimpan alamat memori variabel lain.
+● Simbol & digunakan untuk mengambil alamat memori.
+● Simbol * digunakan untuk membuat pointer atau mengambil nilai dari alamat yang ditunjuk.
+● String dalam bahasa C disimpan menggunakan array char dan diakhiri dengan '\0'.
+● Pointer dapat digunakan untuk membaca, menggeser, dan mengubah karakter dalam string.
+
+7 Pola Penting Pointer:
+● *p
+- Membaca nilai yang ditunjuk pointer.
+● p++
+- Pointer maju setelah digunakan.
+● ++p
+- Pointer maju sebelum digunakan.
+● p--
+- Pointer mundur setelah digunakan.
+● --p
+- Pointer mundur sebelum digunakan.
+● (*p)++
+- Nilai karakter yang ditunjuk bertambah setelah digunakan.
+● ++(*p)
+- Nilai karakter yang ditunjuk bertambah sebelum digunakan.
+Kunci Utama:
+
+● PRE = Perubahan dilakukan terlebih dahulu.
+● POST = Nilai digunakan terlebih dahulu.
+
+=====================================================================================================================================
+FUNGSI (FUNCTION)
+=====================================================================================================================================
+1. PENGERTIAN FUNGSI
+● Fungsi (function) adalah submodul atau subprogram yang dibuat untuk menyelesaikan tugas tertentu.
+● Fungsi memiliki nama dan dapat dipanggil berkali-kali di dalam program.
+● Penggunaan fungsi membuat program lebih mudah dikembangkan dan dirawat.
+● Fungsi juga membuat program menjadi modular, yaitu program dibagi menjadi beberapa bagian yang memiliki tugas masing-masing.
+*difile 41.function.c
+
+=====================================================================================================================================
+2. PENDEKLARASIAN FUNGSI
+● Fungsi dapat mengirimkan nilai setelah seluruh perintah di dalamnya selesai dijalankan.
+● Ada juga fungsi yang tidak mengirimkan nilai.
+
+Format umum:
+
+tipe nama_fungsi(parameter) {
+pernyataan;
+}
+
+Keterangan:
+
+● tipe
+    - Menentukan jenis nilai yang dikembalikan fungsi.
+    - Dapat berupa void, int, float, double, long, struct, dan lainnya.
+● nama_fungsi
+    - Nama yang digunakan untuk memanggil fungsi.
+● parameter
+    - Data yang diterima oleh fungsi.
+● pernyataan
+    - Perintah yang dijalankan oleh fungsi.
+
+=====================================================================================================================================
+3. FUNGSI VOID
+● Fungsi bertipe void adalah fungsi yang tidak mengirimkan nilai setelah selesai dijalankan.
+● Fungsi void biasanya digunakan untuk menjalankan perintah tertentu, seperti menampilkan tulisan.
+*difile 42.function_2.c
+
+=====================================================================================================================================
+4. FUNGSI YANG MENGEMBALIKAN NILAI
+● Fungsi yang memiliki tipe selain void akan mengirimkan nilai setelah selesai dijalankan.
+● Pengiriman nilai dilakukan menggunakan perintah return.
+*difile 43.function_3.c
+
+=====================================================================================================================================
+5. PARAMETER PADA FUNGSI
+● Parameter adalah variabel yang digunakan untuk menerima data dari bagian program yang memanggil fungsi.
+● Parameter disebut juga argumen.
+*difile 44.function_4.c
+
+=====================================================================================================================================
+6. PEMANGGILAN FUNGSI (CALL) DAN RETURN
+● Pemanggilan fungsi dilakukan dengan menuliskan nama fungsi beserta tanda kurung.
+● Jika fungsi memiliki parameter, data yang dibutuhkan dikirimkan melalui tanda kurung tersebut.
+● Perintah return digunakan untuk mengembalikan nilai dari fungsi.
+
+=====================================================================================================================================
+KONSEP PENGIRIMAN PARAMETER
+7. CALLED-BY VALUE
+● Called-by Value adalah proses pengiriman parameter dengan cara menyalin nilai dari variabel yang dikirimkan ke parameter fungsi.
+● Perubahan nilai pada parameter fungsi tidak memengaruhi variabel asli yang dikirimkan.
+
+=====================================================================================================================================
+9. CALLED-BY REFERENCE
+● Called-by Reference adalah pengiriman alamat dari suatu variabel kepada parameter fungsi yang bertipe pointer.
+● Dengan mengirimkan alamat, fungsi dapat mengubah nilai variabel aslinya melalui pointer.
+
+● Called-by Value
+- Mengirim salinan nilai.
+- Perubahan parameter tidak memengaruhi variabel asli.
+
+● Called-by Reference
+- Mengirim alamat variabel.
+- Perubahan melalui pointer dapat memengaruhi variabel asli.
+*difile 45.function_5.c
+
+=====================================================================================================================================
+FUNGSI STRING
+Dalam file terdapat beberapa fungsi untuk melakukan manipulasi string.
+
+A. strcpy()
+● Digunakan untuk menyalin string dari satu tempat ke tempat lain.
+● Penyalinan juga mencakup karakter akhir string '\0'.
+
+Format:
+
+strcpy(s, source);
+
+Keterangan:
+● s = tempat tujuan.
+● source = string yang akan disalin.
+
+B. strcat()
+● Digunakan untuk menyambungkan string source ke bagian akhir string s.
+Format:
+strcat(s, source);
+
+Keterangan:
+● s = string tujuan.
+● source = string yang akan disambungkan.
+
+C. strcmp()
+● Digunakan untuk membandingkan dua buah string.
+
+Format:
+strcmp(s1, s2);
+
+Hasil perbandingan:
+● Nilai negatif jika s1 < s2.
+● Nilai 0 jika s1 = s2.
+● Nilai positif jika s1 > s2.
+
+=====================================================================================================================================
+13. CONTOH MANIPULASI STRING MENGGUNAKAN POINTER
+*difile 47.function_7.c
+
+=====================================================================================================================================
+15. PROTOTIPE FUNGSI DALAM FILE HEADER
+● Untuk membuat program modular, prototipe fungsi dapat dikumpulkan dalam satu file header.
+● Contohnya menggunakan file bernama hitungan.h.
+
+Isi file hitungan.h:
+
+float akar(float);                 // Prototipe fungsi akar
+float rata_rata(int [], int);      // Prototipe fungsi rata-rata
+float mak(float, float);           // Prototipe fungsi maksimum
+float min(float, float);           // Prototipe fungsi minimum
+float phytagoras(float, float);    // Prototipe fungsi phytagoras
+int fac(int);                      // Prototipe fungsi faktorial
+
+Penjelasan:
+
+● File header berisi kumpulan prototipe fungsi.
+● Prototipe memberi tahu compiler mengenai nama fungsi, tipe data hasil, dan parameter yang digunakan.
+● Implementasi fungsi dapat ditulis di file lain.
+*difile hitungan.h
+
+=====================================================================================================================================
+16. IMPLEMENTASI FUNGSI PADA FILE LAIN
+● Setelah prototipe fungsi dibuat dalam file header, implementasi fungsi dapat ditulis dalam file terpisah.
+● Pada file, contoh nama file implementasinya adalah implementasi_hitungan.c.
+
+Contoh struktur:
+
+project/
+|
+|-- hitungan.h
+|-- implementasi_hitungan.c
+|-- demo_hitungan.c
+
+Penjelasan:
+● hitungan.h
+    - Menyimpan prototipe fungsi.
+● implementasi_hitungan.c
+    - Menyimpan implementasi fungsi.
+● demo_hitungan.c
+    - Menyimpan program utama yang menggunakan fungsi tersebut.
+
+Contoh bagian awal file implementasi_hitungan.c:
+
+#include "hitungan.h"  // Menggunakan prototipe dari file header
+#include <math.h>      // Menggunakan fungsi matematika
+
+// Implementasi fungsi faktorial
+int fac(int n) {
+if (n == 0) {
+return 1;              // Kondisi berhenti
+} else {
+return n * fac(n - 1); // Pemanggilan rekursif
+}
+}
+
+=====================================================================================================================================
+17. PROGRAM UTAMA DAN PEMANGGILAN FUNGSI
+● Program utama dapat memanggil fungsi-fungsi yang sudah dibuat pada file implementasi.
+● Untuk menggunakan prototipe dari file header, program utama menyertakan file header tersebut.
+
+Contoh bagian awal program utama:
+
+#include "hitungan.h"  // Memanggil prototipe fungsi
+#include <math.h>
+#include <stdio.h>
+
+#define N 10            // Menentukan jumlah elemen array
+
+int main(void) {
+int arr[N] = {4, 5, 7, 3, 1, 2, 4, 1, 3, 10};
+float rata;
+rata = rata_rata(arr, N);  // Memanggil fungsi rata-rata
+
+printf("Nilai rata-rata: %f\n", rata);
+
+return 0;
+
+
+}
+
+Penjelasan:
+
+● #include "hitungan.h"
+- Menggunakan prototipe fungsi yang sudah dibuat.
+● #define N 10
+- Menentukan nilai N sebesar 10.
+● int arr[N]
+- Membuat array dengan 10 elemen.
+● rata_rata(arr, N)
+- Memanggil fungsi rata-rata.
+- Mengirim array dan jumlah elemennya sebagai parameter.
+Catatan:
+● File pada modul juga memperlihatkan pemanggilan fungsi faktorial, maksimum, dan minimum.
+
+=====================================================================================================================================
+18. LINKING DAN INTEGRASI
+● Linking adalah proses menggabungkan beberapa file program menjadi satu file binary yang dapat dijalankan.
+● Pada modul, proses linking dilakukan menggunakan compiler GCC.
+
+Perintah:
+gcc -Wall -o demo implementasi_hitungan.c demo_hitungan.c
+
+Penjelasan:
+
+● gcc
+- Menjalankan compiler GCC.
+● -Wall
+- Mengaktifkan berbagai peringatan dari compiler.
+● -o demo
+- Menentukan nama file hasil kompilasi menjadi demo.
+● implementasi_hitungan.c
+- File yang berisi implementasi fungsi.
+● demo_hitungan.c
+- File yang berisi program utama.
+Hasil:
+
+● Source code
+- File sumber program yang ditulis menggunakan bahasa C.
+● Binary file
+- File hasil kompilasi yang dapat dijalankan.
+
+=====================================================================================================================================
+19. RINGKASAN MATERI
+● Fungsi
+- Subprogram untuk menyelesaikan tugas tertentu.
+● void
+- Fungsi yang tidak mengembalikan nilai.
+● return
+- Mengembalikan nilai dari fungsi.
+● Parameter
+- Variabel untuk menerima data dari pemanggil fungsi.
+● Prototipe fungsi
+- Pemberitahuan mengenai fungsi yang akan digunakan.
+● Called-by Value
+- Mengirim salinan nilai variabel.
+● Called-by Reference
+- Mengirim alamat variabel menggunakan pointer.
+● strcpy()
+- Menyalin string.
+● strcat()
+- Menyambungkan string.
+● strcmp()
+- Membandingkan string.
+● Fungsi rekursif
+- Fungsi yang memanggil dirinya sendiri.
+● File header
+- Tempat menyimpan prototipe fungsi.
+● Linking
+- Proses menggabungkan beberapa file program menjadi satu file binary.
+
+=====================================================================================================================================
+MATERI PEMROGRAMAN C – FILE INPUT AND OUTPUT (FILE I/O)
+=====================================================================================================================================
+PENGENALAN FILE I/O
+1. FILE DALAM BAHASA C
+● File I/O (Input/Output) adalah proses membaca data dari file dan menuliskan data ke dalam file.
+● Untuk menggunakan fungsi file I/O, program harus menyertakan library stdio.h.
+● Dalam bahasa C, terdapat objek FILE yang menyimpan informasi mengenai aliran data (file stream).
+● Beberapa file khusus yang tersedia dalam stdio.h:
+- stdin = Standard input, digunakan sebagai masukan standar.
+- stdout = Standard output, digunakan sebagai keluaran standar.
+- stderr = Standard error, digunakan untuk menampilkan pesan kesalahan.
+● EOF (End Of File) adalah konstanta khusus berupa bilangan negatif yang menandakan akhir file.
+
+=====================================================================================================================================
+BAGIAN 2 – MEMBUKA DAN MENUTUP FILE
+2. MEMBUKA FILE (fopen)
+● Fungsi fopen() digunakan untuk membuka sebuah file.
+● Fungsi ini menghasilkan pointer menuju objek FILE jika file berhasil dibuka.
+Format:
+
+FILE *nama_pointer = fopen("nama_file", "mode");
+
+Keterangan:
+● FILE *
+- Menunjukkan bahwa variabel yang digunakan adalah pointer menuju objek FILE.
+● nama_pointer
+- Variabel yang digunakan untuk menyimpan pointer file.
+● nama_file
+- Nama file yang ingin dibuka.
+● mode
+- Menentukan tujuan file dibuka, seperti membaca atau menulis.
+
+=====================================================================================================================================
+Mode pada fopen():
+● "r" (Read)
+- Membuka file untuk membaca.
+- File harus sudah tersedia.
+- Jika file tidak ditemukan, proses pembukaan gagal.
+
+● "w" (Write)
+- Membuat file kosong untuk menulis.
+- Jika file sudah ada, seluruh isinya akan dihapus.
+- File baru akan dibuat jika belum tersedia.
+
+● "a" (Append)
+- Membuka file untuk menambahkan data di bagian akhir.
+- Jika file belum tersedia, file akan dibuat.
+
+Hasil fopen():
+● Jika berhasil:
+- Mengembalikan pointer menuju objek FILE.
+● Jika gagal:
+- Mengembalikan NULL.
+*difile 49.file.c
+
+Penjelasan:
+● FILE *fp
+- Membuat pointer bernama fp untuk menyimpan informasi file.
+● fopen("myfile.txt", "r")
+- Membuka file bernama myfile.txt dengan mode membaca.
+● fp == NULL
+- Memeriksa apakah file gagal dibuka.
+● fclose(fp)
+- Menutup file setelah selesai digunakan.
+
+=====================================================================================================================================
+3. MENUTUP FILE (fclose)
+● Fungsi fclose() digunakan untuk menutup file yang sebelumnya sudah dibuka.
+● File sebaiknya ditutup setelah proses membaca atau menulis selesai.
+
+Format:
+
+int fclose(FILE *stream);
+
+Keterangan:
+
+● stream (jalur data)
+- Pointer menuju file yang ingin ditutup.
+Hasil fclose():
+
+● Jika berhasil:
+- Mengembalikan nilai 0.
+● Jika gagal:
+- Mengembalikan EOF.
+*difile 50.file_2.c
+
+Penjelasan:
+● fopen()
+- Membuka file.
+● fclose(fp)
+- Menutup file yang ditunjuk oleh fp.
+
+=====================================================================================================================================
+MEMBACA FILE
+4. MEMBACA SATU KARAKTER (fgetc)
+● Fungsi fgetc() digunakan untuk membaca satu karakter dari file.
+
+Format:
+int fgetc(FILE *stream);
+
+Keterangan:
+
+● stream
+- Pointer menuju file yang akan dibaca.
+Hasil fgetc():
+
+● Jika berhasil:
+- Mengembalikan karakter berikutnya dari file.
+● Jika gagal:
+- Mengembalikan EOF.
+- Mengatur penanda akhir file.
+
+Catatan:
+● EOF memiliki nilai negatif.
+● Karena itu, hasil fgetc() dapat diperiksa untuk mengetahui apakah pembacaan sudah mencapai akhir file.
+*difile 51.file_3.c
+
+Penjelasan:
+● int c
+    - Menyimpan karakter yang dibaca dari file.
+● fgetc(fp)
+    - Membaca satu karakter dari file.
+● while ((c = fgetc(fp)) != EOF)
+    - Membaca karakter selama belum mencapai akhir file.
+● printf()
+    - Menampilkan karakter yang berhasil dibaca.
+
+=====================================================================================================================================
+5. MENGEMBALIKAN KARAKTER (ungetc)
+● Fungsi ungetc() digunakan untuk mengembalikan sebuah karakter secara virtual ke dalam aliran file.
+● Fungsi ini tidak mengubah isi file sebenarnya.
+● Karakter yang dikembalikan tidak harus sama dengan karakter terakhir yang dibaca.
+
+Format:
+
+int ungetc(int character, FILE *stream);
+
+Keterangan:
+● character
+- Karakter yang ingin dikembalikan ke aliran file.
+● stream
+- Pointer menuju file.
+
+Hasil ungetc():
+● Jika berhasil:
+- Mengembalikan karakter yang ditentukan
+● Jika gagal:
+- Mengembalikan EOF.
+*difile 52.file_4.c
+
+Penjelasan:
+● fgetc(fp)
+- Membaca karakter dari file.
+● if (c == 'a')
+- Memeriksa apakah karakter yang dibaca adalah 'a'.
+● ungetc('4', fp)
+- Mengembalikan karakter '4' ke aliran file secara virtual.
+● printf()
+- Menampilkan karakter jika karakter yang dibaca bukan 'a'.
+
+=====================================================================================================================================
+6. MEMBACA STRING (fgets)
+● Fungsi fgets() digunakan untuk membaca string dari file.
+● Fungsi ini membaca sejumlah karakter tertentu dan menyimpannya ke dalam variabel string.
+
+Format:
+char *fgets(char *str, int num, FILE *stream);
+
+Keterangan:
+● str
+- Variabel string untuk menyimpan hasil pembacaan.
+● num
+- Jumlah maksimal karakter yang dapat dibaca, termasuk ruang untuk karakter akhir '\0'.
+● stream
+- Pointer menuju file yang dibaca.
+
+Cara kerja fgets():
+● Menambahkan karakter akhir string '\0'.
+● Berhenti setelah menemukan karakter newline '\n'.
+● Berhenti jika mencapai akhir file.
+● Jika tidak ada karakter yang berhasil dibaca, string tidak diubah.
+
+Hasil fgets():
+● Jika berhasil:
+- Mengembalikan pointer menuju str.
+● Jika gagal:
+- Mengembalikan NULL.
+*difile 53.file_5.c
+
+Contoh:
+Penjelasan:
+● #define BUFFER_SIZE 80
+- Menentukan ukuran buffer sebesar 80 karakter.
+● char buf[BUFFER_SIZE]
+- Membuat array karakter untuk menyimpan string.
+● fgets(buf, BUFFER_SIZE, fp)
+- Membaca string dari file.
+- Maksimal karakter yang dibaca adalah 79 karakter karena satu tempat digunakan untuk '\0'.
+● != NULL
+- Memeriksa apakah pembacaan berhasil.
+
+=====================================================================================================================================
+7. MEMERIKSA AKHIR FILE (feof)
+● Fungsi feof() digunakan untuk memeriksa apakah pembacaan sudah mencapai akhir file.
+
+Format:
+
+int feof(FILE *stream);
+
+Hasil feof():
+● Jika sudah mencapai akhir file:
+- Mengembalikan nilai bukan nol.
+● Jika belum mencapai akhir file:
+- Mengembalikan nilai 0.
+
+Catatan:
+● feof() memeriksa penanda akhir file.
+● Penanda tersebut diatur oleh fungsi seperti fgets() dan fgetc() ketika kondisi akhir file ditemukan.
+*difile 54.file_6.c
+
+Penjelasan:
+● feof(fp)
+- Memeriksa apakah penanda akhir file sudah aktif.
+● !feof(fp)
+- Perulangan berjalan selama penanda akhir file belum aktif.
+Catatan:
+● Contoh pada slide menggunakan while (!feof(fp)).
+● Pada contoh tersebut, pembacaan dan pemeriksaan akhir file dilakukan secara terpisah.
+
+=====================================================================================================================================
+8. MEMBACA DATA DENGAN FORMAT (fscanf)
+● Fungsi fscanf() digunakan untuk membaca data dari file berdasarkan format tertentu.
+● Format yang digunakan mirip dengan format pada fungsi printf().
+
+Format:
+
+int fscanf(FILE *stream, const char *format, ...);
+
+Keterangan:
+● stream
+- Pointer menuju file yang akan dibaca.
+● format
+- Menentukan jenis data yang ingin dibaca.
+● ...
+- Variabel yang digunakan untuk menyimpan hasil pembacaan.
+
+Format specifier yang digunakan:
+● %d
+- Membaca data bertipe integer.
+● %c
+- Membaca satu karakter.
+● %s
+- Membaca string.
+
+Catatan:
+● Setiap format specifier harus memiliki variabel untuk menampung hasil pembacaan.
+
+Hasil fscanf():
+
+● Jika berhasil:
+- Mengembalikan jumlah data yang berhasil dibaca.
+● Jika pola tidak cocok:
+- Dapat mengembalikan nilai 0.
+● Jika gagal:
+- Mengembalikan EOF.
+*difile 55.file_7.c
+
+
+#include <stdio.h>
+
+int main() {
+// Membuka file untuk dibaca
+FILE *fp = fopen("myfile.txt", "r");
+char buf[80];
+int num;
+
+if (fp == NULL) {
+    printf("File gagal dibuka.\n");
+    return 1;
+}
+
+// Membaca integer dan string dari file
+while (fscanf(fp, "%d %79s", &num, buf) == 2) {
+    // Menampilkan data yang berhasil dibaca
+    printf("Angka: %d, String: %s\n", num, buf);
+}
+
+fclose(fp);  // Menutup file
+
+return 0;
+
+
+}
+
+Misalnya isi file (data2.txt):
+1 string1
+42 string2
+54 string3
+
+Output:
+
+Angka: 1, String: string1
+Angka: 42, String: string2
+Angka: 54, String: string3
+
+Penjelasan:
+
+● fscanf(fp, "%d %79s", &num, buf)
+- Membaca satu data integer dan satu string.
+- &num digunakan untuk menyimpan nilai integer.
+- buf digunakan untuk menyimpan string.
+● == 2
+- Memastikan dua data berhasil dibaca.
+
+=====================================================================================================================================
+9. BUFFER OVERRUNS
+● Buffer overrun adalah kondisi ketika data ditulis melewati batas kapasitas buffer.
+● Kondisi ini dapat dimanfaatkan oleh hacker untuk menjalankan kode tertentu tanpa izin.
+● Pengguna dapat memasukkan data yang lebih panjang daripada ukuran buffer yang sudah ditentukan.
+
+Contoh masalah:
+*difile 56.file_8.c
+
+Penjelasan:
+● char state[3]
+- Menyediakan tempat untuk tiga karakter.
+● scanf("%s", state)
+- Membaca string tanpa membatasi jumlah karakter yang masuk.
+● Jika pengguna memasukkan string terlalu panjang, data dapat melewati kapasitas array.
+
+Catatan penting dari materi:
+● Jangan menggunakan fungsi berikut untuk membaca input dengan panjang yang tidak dibatasi:
+- scanf()
+- fscanf()
+- gets()
+
+● Gunakan fungsi yang membatasi jumlah data yang dibaca, seperti fgets().
+Contoh penggunaan fgets():
+
+#include <stdio.h>
+
+int main() {
+char state[3];
+// Membaca maksimal dua karakter dan menyisakan satu tempat untuk '\0'
+fgets(state, sizeof(state), stdin);
+
+printf("Data: %s\n", state);
+
+return 0;
+
+
+}
+
+=====================================================================================================================================
+
+BAGIAN 4 – MENULIS DATA KE FILE
+10. MENULIS SATU KARAKTER (fputc)
+● Fungsi fputc() digunakan untuk menulis satu karakter ke dalam file.
+
+Format:
+
+int fputc(int character, FILE *stream);
+
+Keterangan:
+
+● character
+- Karakter yang ingin ditulis.
+● stream
+- Pointer menuju file tujuan.
+Hasil fputc():
+
+● Jika berhasil:
+- Menulis karakter ke file.
+- Mengembalikan karakter yang berhasil ditulis.
+● Jika gagal:
+- Mengembalikan EOF.
+- Mengatur penanda kesalahan.
+Contoh:
+
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+// Membuka file dengan mode write
+FILE *fp = fopen("myfile.txt", "w");
+char str[] = "Huskies > Trojans";
+int i;
+
+if (fp != NULL) {
+    // Menulis karakter satu per satu ke file
+    for (i = 0; i < strlen(str); i++) {
+        if (fputc(str[i], fp) < 0) {
+            printf("Terjadi kesalahan saat menulis.\n");
+        }
+    }
+
+    fclose(fp);  // Menutup file
+}
+
+return 0;
+
+
+}
+
+Isi file myfile.txt:
+
+Huskies > Trojans
+
+Penjelasan:
+
+● fopen("myfile.txt", "w")
+- Membuka file untuk menulis.
+● strlen(str)
+- Menghitung panjang string.
+● for
+- Mengulang proses penulisan setiap karakter.
+● fputc(str[i], fp)
+- Menulis karakter ke dalam file.
+=====================================================================================================================================
+11. MENULIS STRING (fputs)
+● Fungsi fputs() digunakan untuk menulis sebuah string ke dalam file.
+
+Format:
+
+int fputs(const char *str, FILE *stream);
+
+Keterangan:
+
+● str
+- String yang ingin ditulis.
+● stream
+- Pointer menuju file tujuan.
+Hasil fputs():
+
+● Jika berhasil:
+- Menulis string ke file.
+- Mengembalikan nilai bukan negatif.
+● Jika gagal:
+- Mengembalikan EOF.
+- Mengatur penanda kesalahan.
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+// Membuka file untuk menulis
+FILE *fp = fopen("myfile.txt", "w");
+char str[] = "Huskies > Trojans";
+
+if (fp != NULL) {
+    // Menulis seluruh string ke dalam file
+    if (fputs(str, fp) < 0) {
+        printf("Terjadi kesalahan saat menulis.\n");
+    }
+
+    fclose(fp);  // Menutup file
+}
+
+return 0;
+
+
+}
+
+Isi file myfile.txt:
+
+Huskies > Trojans
+
+Penjelasan:
+
+● fputs(str, fp)
+- Menulis isi variabel str ke dalam file.
+● if (fputs(str, fp) < 0)
+- Memeriksa apakah proses penulisan mengalami kesalahan.
+● fclose(fp)
+- Menutup file setelah selesai digunakan.
+=====================================================================================================================================
+12. MENULIS STRING DENGAN FORMAT (fprintf)
+● Fungsi fprintf() digunakan untuk menulis data ke file dengan format tertentu.
+
+● Format yang digunakan sama seperti format pada printf().
+
+Format:
+
+int fprintf(FILE *stream, const char *format, ...);
+
+Keterangan:
+
+● stream
+- Tujuan keluaran data.
+● format
+- Menentukan bentuk data yang akan ditulis.
+● ...
+- Data yang akan dimasukkan ke dalam format.
+Hasil fprintf():
+
+● Jika berhasil:
+- Mengembalikan jumlah karakter yang berhasil ditulis.
+● Jika gagal:
+- Mengembalikan nilai negatif.
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+// Membuka file untuk menulis
+FILE *fp = fopen("myfile.txt", "w");
+int h = 16;
+int t = 13;
+char str[] = "Huskies > Trojans";
+
+if (fp != NULL) {
+    // Menulis string dan angka dengan format tertentu
+    fprintf(fp, "%s | Score: %d to %d\n", str, h, t);
+
+    fclose(fp);  // Menutup file
+}
+
+return 0;
+
+
+}
+
+Isi file myfile.txt:
+
+Huskies > Trojans | Score: 16 to 13
+
+Penjelasan:
+
+● fprintf()
+- Menulis data ke file berdasarkan format yang diberikan.
+● %s
+- Digunakan untuk menampilkan string.
+● %d
+- Digunakan untuk menampilkan bilangan integer.
+● \n
+- Membuat baris baru.
+Catatan:
+
+● Pada slide, terdapat contoh fprintf(stdout, ...).
+● stdout merupakan keluaran standar, sedangkan pointer file digunakan untuk menulis ke file yang dibuka.
+
+=====================================================================================================================================
+
+BAGIAN 5 – PENANGANAN KESALAHAN FILE
+13. MEMERIKSA KESALAHAN (ferror)
+● Fungsi ferror() digunakan untuk memeriksa apakah terjadi kesalahan pada proses file.
+
+Format:
+
+int ferror(FILE *stream);
+
+Hasil ferror():
+
+● Jika terdapat kesalahan:
+- Mengembalikan nilai bukan nol.
+● Jika tidak terdapat kesalahan:
+- Mengembalikan nilai 0.
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+// Membuka file untuk menulis
+FILE *fp = fopen("myfile.txt", "w");
+if (fp == NULL) {
+    printf("File gagal dibuka.\n");
+    return 1;
+}
+
+// Menulis string ke dalam file
+fputs("I love CSE303", fp);
+
+// Memeriksa apakah terjadi kesalahan
+if (ferror(fp)) {
+    printf("Terjadi kesalahan pada file.\n");
+}
+
+fclose(fp);  // Menutup file
+
+return 0;
+
+
+}
+
+Penjelasan:
+
+● ferror(fp)
+- Memeriksa penanda kesalahan pada file.
+● Jika hasilnya bukan nol:
+- Berarti terdapat kesalahan pada proses file.
+=====================================================================================================================================
+14. MENAMPILKAN PESAN KESALAHAN (perror)
+● Fungsi perror() digunakan untuk menampilkan penjelasan mengenai kesalahan yang terjadi.
+
+Format:
+
+void perror(const char *str);
+
+Keterangan:
+
+● str
+- Teks tambahan yang ditampilkan sebelum penjelasan kesalahan.
+Cara kerja:
+
+● Menampilkan teks yang diberikan.
+● Menambahkan tanda titik dua (:).
+● Menampilkan penjelasan kesalahan.
+
+● Jika menggunakan NULL, fungsi hanya menampilkan penjelasan kesalahan.
+
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+// Membuka file yang kemungkinan tidak tersedia
+FILE *fp = fopen("file_tidak_ada.txt", "r");
+if (fp == NULL) {
+    // Menampilkan penjelasan kesalahan
+    perror("File gagal dibuka");
+    return 1;
+}
+
+fclose(fp);
+
+return 0;
+
+
+}
+
+Penjelasan:
+
+● fopen()
+- Mencoba membuka file.
+● fp == NULL
+- Memeriksa apakah pembukaan file gagal.
+● perror()
+- Menampilkan penjelasan mengenai kesalahan yang terjadi.
+=====================================================================================================================================
+15. MEMBERSIHKAN PENANDA KESALAHAN (clearerr)
+● Fungsi clearerr() digunakan untuk membersihkan penanda kesalahan dan penanda akhir file.
+
+Format:
+
+void clearerr(FILE *stream);
+
+Keterangan:
+
+● stream
+- Pointer menuju file yang penandanya ingin dibersihkan.
+Fungsi clearerr():
+
+● Membersihkan error indicator.
+● Membersihkan end-of-file indicator.
+
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+// Membuka file untuk dibaca
+FILE *fp = fopen("myfile.txt", "r");
+if (fp == NULL) {
+    printf("File gagal dibuka.\n");
+    return 1;
+}
+
+// Membersihkan penanda kesalahan dan akhir file
+clearerr(fp);
+
+fclose(fp);  // Menutup file
+
+return 0;
+
+
+}
+
+Penjelasan:
+
+● clearerr(fp)
+- Membersihkan penanda kesalahan.
+- Membersihkan penanda akhir file.
+=====================================================================================================================================
+
+BAGIAN 6 – BERPINDAH POSISI DALAM FILE
+16. KEMBALI KE AWAL FILE (rewind)
+● Fungsi rewind() digunakan untuk memindahkan posisi pointer file ke bagian awal file.
+
+Format:
+
+void rewind(FILE *stream);
+
+Fungsi rewind():
+
+● Memindahkan posisi pointer file ke awal.
+● Mengatur ulang penanda akhir file.
+● Mengatur ulang penanda kesalahan.
+● Menghapus karakter virtual yang dimasukkan menggunakan ungetc().
+
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+// Membuka file untuk dibaca
+FILE *fp = fopen("myfile.txt", "r");
+int c;
+if (fp == NULL) {
+    printf("File gagal dibuka.\n");
+    return 1;
+}
+
+// Membaca satu karakter
+c = fgetc(fp);
+printf("Karakter pertama: %c\n", c);
+
+// Mengembalikan posisi pointer ke awal file
+rewind(fp);
+
+// Membaca kembali karakter pertama
+c = fgetc(fp);
+printf("Setelah rewind: %c\n", c);
+
+fclose(fp);  // Menutup file
+
+return 0;
+
+
+}
+
+Penjelasan:
+
+● fgetc(fp)
+- Membaca satu karakter dari file.
+● rewind(fp)
+- Mengembalikan posisi pointer ke awal file.
+● fgetc(fp) setelah rewind()
+- Membaca kembali karakter dari awal file.
+=====================================================================================================================================
+17. BERPINDAH KE POSISI TERTENTU (fseek)
+● Fungsi fseek() digunakan untuk memindahkan posisi pointer file ke lokasi tertentu.
+
+Format:
+
+int fseek(FILE *stream, long int offset, int origin);
+
+Keterangan:
+
+● stream
+- Pointer menuju file.
+● offset
+- Jarak perpindahan dalam satuan byte.
+● origin
+- Menentukan posisi awal perhitungan perpindahan.
+Jenis origin:
+
+● SEEK_SET
+- Perhitungan dimulai dari awal file.
+● SEEK_CUR
+- Perhitungan dimulai dari posisi pointer saat ini.
+● SEEK_END
+- Perhitungan dimulai dari akhir file.
+Hasil fseek():
+
+● Jika berhasil:
+- Mengembalikan nilai 0.
+- Mengatur ulang penanda akhir file.
+- Menghapus karakter virtual yang dimasukkan menggunakan ungetc().
+● Pada slide, bagian kegagalan tertulis mengembalikan nilai 0.
+
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+// Membuka file untuk menulis
+FILE *fp = fopen("myfile.txt", "w");
+if (fp == NULL) {
+    printf("File gagal dibuka.\n");
+    return 1;
+}
+
+// Menulis teks pertama
+fputs("This is an apple.", fp);
+
+// Memindahkan pointer ke posisi byte ke-9 dari awal
+fseek(fp, 9, SEEK_SET);
+
+// Menulis teks pada posisi pointer saat ini
+fputs(" sam", fp);
+
+fclose(fp);  // Menutup file
+
+return 0;
+
+
+}
+
+Isi file myfile.txt:
+
+This is a sample
+
+Penjelasan:
+
+● fputs("This is an apple.", fp)
+- Menulis teks ke dalam file.
+● fseek(fp, 9, SEEK_SET)
+- Memindahkan pointer ke posisi byte ke-9 dari awal file.
+● fputs(" sam", fp)
+- Menulis teks mulai dari posisi pointer yang baru.
+● SEEK_SET
+- Menentukan bahwa perpindahan dihitung dari awal file.
+=====================================================================================================================================
+
+BAGIAN 7 – MENGELOLA FILE
+18. MENGHAPUS FILE (remove)
+● Fungsi remove() digunakan untuk menghapus file berdasarkan nama file yang diberikan.
+
+Format:
+
+int remove(const char *filename);
+
+Keterangan:
+
+● filename
+- Nama file yang ingin dihapus.
+Hasil remove():
+
+● Jika berhasil:
+- Mengembalikan nilai 0.
+● Jika gagal:
+- Mengembalikan nilai bukan nol.
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+// Menghapus file bernama myfile.txt
+if (remove("myfile.txt") == 0) {
+printf("File berhasil dihapus.\n");
+} else {
+printf("File gagal dihapus.\n");
+}
+return 0;
+
+
+}
+
+Penjelasan:
+
+● remove("myfile.txt")
+- Menghapus file bernama myfile.txt.
+● == 0
+- Memeriksa apakah proses penghapusan berhasil.
+=====================================================================================================================================
+19. MENGUBAH NAMA FILE (rename)
+● Fungsi rename() digunakan untuk mengganti nama file lama menjadi nama baru.
+
+Format:
+
+int rename(const char *oldname, const char *newname);
+
+Keterangan:
+
+● oldname
+- Nama file sebelum diubah.
+● newname
+- Nama file setelah diubah.
+Hasil rename():
+
+● Jika berhasil:
+- Mengembalikan nilai 0.
+● Jika gagal:
+- Mengembalikan nilai bukan nol.
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+// Mengubah nama file lama menjadi nama baru
+if (rename("myfile.txt", "data.txt") == 0) {
+printf("Nama file berhasil diubah.\n");
+} else {
+printf("Nama file gagal diubah.\n");
+}
+return 0;
+
+
+}
+
+Penjelasan:
+
+● rename("myfile.txt", "data.txt")
+- Mengubah nama myfile.txt menjadi data.txt.
+● == 0
+- Memeriksa apakah proses pengubahan nama berhasil.
+=====================================================================================================================================
+
+BAGIAN 8 – BINARY FILE
+20. PENGENALAN BINARY FILE
+● Binary file adalah file yang dibuka dan diproses menggunakan mode binary.
+
+● Untuk membuka binary file, tambahkan huruf b pada mode fopen().
+
+Mode binary file:
+
+● "rb" (Read Binary)
+- Membuka file binary untuk membaca.
+● "wb" (Write Binary)
+- Membuka atau membuat file binary untuk menulis.
+- Jika file sudah ada, isinya akan dihapus.
+● "ab" (Append Binary)
+- Membuka file binary untuk menambahkan data di bagian akhir.
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+// Membuka file binary untuk menulis
+FILE *fp = fopen("myfile.bin", "wb");
+if (fp == NULL) {
+    printf("File gagal dibuka.\n");
+    return 1;
+}
+
+printf("File binary berhasil dibuka.\n");
+
+fclose(fp);  // Menutup file
+
+return 0;
+
+
+}
+
+Penjelasan:
+
+● myfile.bin
+- Nama file binary yang digunakan.
+● "wb"
+- Membuka file dalam mode penulisan binary.
+=====================================================================================================================================
+21. MENULIS DATA BINARY (fwrite)
+● Fungsi fwrite() digunakan untuk menulis data ke dalam binary file.
+
+● Data yang ditulis dapat berupa array elemen atau satu elemen.
+
+Format:
+
+size_t fwrite(const void *ptr, size_t size, size_t count, FILE *stream);
+
+Keterangan:
+
+● ptr
+- Pointer menuju data yang akan ditulis.
+● size
+- Ukuran setiap elemen dalam satuan byte.
+● count
+- Jumlah elemen yang ingin ditulis.
+● stream
+- Pointer menuju file tujuan.
+Hasil fwrite():
+
+● Mengembalikan jumlah elemen yang berhasil ditulis.
+
+● Jika nilai hasil berbeda dari count, berarti terjadi kesalahan penulisan.
+
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+// Membuka file binary untuk menulis
+FILE *fp = fopen("myfile.bin", "wb");
+if (fp == NULL) {
+    printf("File gagal dibuka.\n");
+    return 1;
+}
+
+int nums[] = {1, 2, 3};
+
+// Menulis tiga elemen integer ke file binary
+size_t hasil = fwrite(nums, sizeof(int), 3, fp);
+
+if (hasil != 3) {
+    printf("Terjadi kesalahan saat menulis integer.\n");
+}
+
+double dub = 3.1;
+
+// Menulis satu elemen bertipe double
+hasil = fwrite(&dub, sizeof(double), 1, fp);
+
+if (hasil != 1) {
+    printf("Terjadi kesalahan saat menulis double.\n");
+}
+
+fclose(fp);  // Menutup file
+
+return 0;
+
+
+}
+
+Penjelasan:
+
+● int nums[] = {1, 2, 3}
+- Membuat array integer yang berisi tiga elemen.
+● fwrite(nums, sizeof(int), 3, fp)
+- Menulis tiga elemen integer ke file.
+- sizeof(int) menentukan ukuran setiap elemen.
+- 3 menunjukkan jumlah elemen yang ditulis.
+● double dub = 3.1
+- Membuat variabel bertipe double.
+● fwrite(&dub, sizeof(double), 1, fp)
+- Menulis satu elemen bertipe double.
+- &dub digunakan untuk mengirim alamat variabel.
+Catatan:
+
+● sizeof() digunakan untuk mengetahui ukuran data dalam satuan byte.
+● fwrite() mengembalikan jumlah elemen, bukan jumlah byte.
+
+=====================================================================================================================================
+22. MEMBACA DATA BINARY (fread)
+● Fungsi fread() digunakan untuk membaca data dari binary file.
+
+Format:
+
+size_t fread(void *ptr, size_t size, size_t count, FILE *stream);
+
+Keterangan:
+
+● ptr
+- Pointer menuju memori yang digunakan untuk menyimpan data hasil pembacaan.
+● size
+- Ukuran setiap elemen yang dibaca.
+● count
+- Jumlah elemen yang ingin dibaca.
+● stream
+- Pointer menuju file yang dibaca.
+Catatan:
+
+● Memori yang disediakan harus memiliki ukuran minimal size * count byte.
+
+Hasil fread():
+
+● Mengembalikan jumlah elemen yang berhasil dibaca.
+
+● Jika hasilnya berbeda dari count:
+- Terjadi kesalahan pembacaan atau file sudah mencapai akhir.
+Contoh:
+
+#include <stdio.h>
+
+int main() {
+// Membuka file binary untuk dibaca
+FILE *fp = fopen("myfile.bin", "rb");
+if (fp == NULL) {
+    printf("File gagal dibuka.\n");
+    return 1;
+}
+
+int nr;
+
+int nums[3];
+
+// Membaca tiga elemen integer dari file
+nr = fread(nums, sizeof(int), 3, fp);
+
+if (nr != 3) {
+    printf("Data integer tidak terbaca seluruhnya.\n");
+}
+
+double dub;
+
+// Membaca satu elemen bertipe double
+nr = fread(&dub, sizeof(double), 1, fp);
+
+if (nr != 1) {
+    printf("Data double tidak terbaca.\n");
+}
+
+fclose(fp);  // Menutup file
+
+return 0;
+
+
+}
+
+Penjelasan:
+
+● int nums[3]
+- Menyediakan array untuk menampung tiga elemen integer.
+● fread(nums, sizeof(int), 3, fp)
+- Membaca tiga elemen integer dari file.
+● double dub
+- Menyediakan variabel untuk menampung satu data double.
+● fread(&dub, sizeof(double), 1, fp)
+- Membaca satu elemen bertipe double.
+● nr
+- Menyimpan jumlah elemen yang berhasil dibaca.
+=====================================================================================================================================
+
+BAGIAN 9 – PERBANDINGAN FUNGSI FILE I/O
+23. PERBANDINGAN FUNGSI MEMBACA FILE
+● fgetc()
+- Membaca satu karakter dari file.
+● fgets()
+- Membaca string atau satu baris dari file.
+● fscanf()
+- Membaca data berdasarkan format tertentu.
+● fread()
+- Membaca data binary berdasarkan ukuran dan jumlah elemen.
+24. PERBANDINGAN FUNGSI MENULIS FILE
+● fputc()
+- Menulis satu karakter ke file.
+● fputs()
+- Menulis string ke file.
+● fprintf()
+- Menulis data dengan format tertentu.
+● fwrite()
+- Menulis data binary ke file.
+25. PERBANDINGAN FUNGSI PENGELOLAAN FILE
+● fopen()
+- Membuka file.
+● fclose()
+- Menutup file.
+● feof()
+- Memeriksa apakah sudah mencapai akhir file.
+● ferror()
+- Memeriksa apakah terjadi kesalahan.
+● perror()
+- Menampilkan penjelasan kesalahan.
+● clearerr()
+- Membersihkan penanda kesalahan dan akhir file.
+● rewind()
+- Mengembalikan posisi pointer ke awal file.
+● fseek()
+- Memindahkan posisi pointer ke lokasi tertentu.
+● remove()
+- Menghapus file.
+● rename()
+- Mengubah nama file.
+=====================================================================================================================================
+
+BAGIAN 10 – RINGKASAN MATERI
+26. RINGKASAN FILE I/O
+● FILE
+- Objek yang menyimpan informasi file stream.
+● fopen()
+- Membuka file.
+● fclose()
+- Menutup file.
+● stdin
+- Standard input.
+● stdout
+- Standard output.
+● stderr
+- Standard error.
+● EOF
+- Penanda akhir file.
+● fgetc()
+- Membaca satu karakter.
+● ungetc()
+- Mengembalikan karakter secara virtual ke aliran file.
+● fgets()
+- Membaca string dari file.
+● feof()
+- Memeriksa penanda akhir file.
+● fscanf()
+- Membaca data berdasarkan format.
+● fputc()
+- Menulis satu karakter ke file.
+● fputs()
+- Menulis string ke file.
+● fprintf()
+- Menulis data menggunakan format tertentu.
+● ferror()
+- Memeriksa penanda kesalahan.
+● perror()
+- Menampilkan penjelasan kesalahan.
+● clearerr()
+- Membersihkan penanda kesalahan dan akhir file.
+● rewind()
+- Memindahkan pointer file ke awal.
+● fseek()
+- Memindahkan pointer file ke posisi tertentu.
+● remove()
+- Menghapus file.
+● rename()
+- Mengubah nama file.
+● fwrite()
+- Menulis data ke binary file.
+● fread()
+- Membaca data dari binary file.
+● "r"
+- Membuka file untuk membaca.
+● "w"
+- Membuka file untuk menulis.
+● "a"
+- Membuka file untuk menambahkan data.
+● "rb"
+- Membuka binary file untuk membaca.
+● "wb"
+- Membuka binary file untuk menulis.
+● "ab"
+- Membuka binary file untuk menambahkan data.
+
+=====================================================================================================================================
+=====================================================================================================================================
+● 
